@@ -1,0 +1,9 @@
+# One-click deploy: https://render.com/deploy?repo=https://github.com/timmaffett/render_web_node
+services:
+  - type: web
+    name: render-web-node
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /health
