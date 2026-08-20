@@ -28,6 +28,20 @@ is fixed by having a twin.
 `/work` exists to move the CPU graph, and is the same deliberately naive
 recursion in both services.
 
+Live, on the free plan:
+
+```console
+$ curl -s https://render-web-node.onrender.com/ | jq -c
+{"runtime":"node","version":"v26.7.0","uptimeSeconds":22,"requests":8,
+ "hostname":"srv-da3luhe7bikc73b9thkg-...","processors":8,"memoryMb":51}
+```
+
+The comparison against the Dart twin is written up in
+[its README](https://github.com/timmaffett/render_web_dart#measured-against-the-node-twin).
+Short version: Dart AOT ran the same recursion 1.4–2.5x faster and idled at
+7 MB against this service's 51 MB. Anecdotal, one workload, and `fib` is not a
+web workload — the endpoint returns its own timing so you can re-run it.
+
 ## Deploy
 
 Blueprint, or a new Node web service pointed at this repository:
